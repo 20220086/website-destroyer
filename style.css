@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none; 
+}
+
+/* 상단 메뉴바 */
+#menu-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: #111;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 12px;
+    z-index: 100;
+    border-bottom: 1px solid #222;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+#menu-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.site-title {
+    color: #ff3333;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.site-desc {
+    color: #666;
+    font-size: 11px;
+    font-weight: 400;
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+
+#url-input {
+    flex: 1;
+    max-width: 260px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #333;
+    background-color: #222;
+    color: #fff;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+button {
+    height: 34px;
+    padding: 0 15px;
+    border: none;
+    background-color: #333;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+#load-btn { background-color: #007acc; }
+#reset-btn { background-color: #555; margin-left: auto; }
+
+.size-label {
+    color: #aaa;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-left: 5px;
+    flex-shrink: 0;
+}
+
+#size-slider {
+    width: 90px;
+    cursor: pointer;
+    accent-color: #00CC7A;
+    flex-shrink: 0;
+}
+
+/* 로딩바 컨테이너 스타일 */
+#loading-bar {
+    position: fixed;
+    top: 50px; /* 메뉴바 바로 아래 */
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.05);
+    z-index: 99;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* 실제 움직이는 게이지 (무한 루프 애니메이션) */
+#loading-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #007acc, #00CC7A, #ff3333);
+}
+
+/* 로딩 중일 때 작동할 애니메이션 정의 */
+@keyframes loadingAnimation {
+    0% { width: 0%; margin-left: 0%; }
+    50% { width: 50%; margin-left: 25%; }
+    100% { width: 0%; margin-left: 100%; }
+}
+
+#loading-bar.active #loading-progress {
+    animation: loadingAnimation 1.5s infinite linear;
+}
+
+/* 메인 격자 구조 및 광고 레이아웃 */
+#main-layout {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 50px);
+    display: flex;
+}
+
+.ad-slot {
+    background-color: #151515;
+    border: 1px solid #222;
+}
+
+.ad-sidebar {
+    width: 160px;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .ad-sidebar {
+        display: none;
+    }
+}
+
+#content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #050505;
+}
+
+#screen-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    overflow: hidden;
+}
+
+#main-canvas {
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    cursor: grab;
+}
+
+#main-canvas:active {
+    cursor: grabbing;
+}
+
+.ad-bottom {
+    width: 100%;
+    height: 90px;
+    flex-shrink: 0;
+}

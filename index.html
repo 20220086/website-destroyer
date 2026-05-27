@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Destroyer - Smash & Stretch Any Page Online</title>
+    <meta name="description" content="Destroy, liquify, and stretch any website screen online. Enter a URL and deform the page instantly with our interactive sandbox tool.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="menu-bar">
+        <span class="site-title">WEBSITE DESTROYER</span>
+        <span class="site-desc">| Stretch Any Page Online</span>
+        
+        <input type="text" id="url-input" placeholder="https://...">
+        <button id="load-btn">LOAD</button>
+        
+        <span class="size-label">SIZE</span>
+        <input type="range" id="size-slider" min="20" max="200" value="80">
+        
+        <button id="reset-btn">RESET</button>
+    </div>
+
+    <div id="loading-bar">
+        <div id="loading-progress"></div>
+    </div>
+
+    <div id="main-layout">
+        
+        <div class="ad-slot ad-sidebar"></div>
+
+        <div id="content-area">
+            <div id="screen-container">
+                <canvas id="main-canvas"></canvas>
+            </div>
+            <div class="ad-slot ad-bottom"></div>
+        </div>
+
+        <div class="ad-slot ad-sidebar"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
